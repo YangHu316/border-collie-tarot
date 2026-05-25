@@ -95,19 +95,19 @@ export default function Reading({ text, isStreaming, error }: Props) {
                     <h4 className="text-[14px] font-semibold text-gray-200 mt-5 mb-2 font-serif">{children}</h4>
                   ),
                   p: ({ children }) => (
-                    <p className="text-[15px] leading-[2] text-gray-300/85 mb-4 last:mb-0">{children}</p>
+                    <p className="text-[15px] leading-[2] text-gray-100 mb-4 last:mb-0">{children}</p>
                   ),
                   strong: ({ children }) => (
-                    <strong className="font-semibold text-gray-50">{children}</strong>
+                    <strong className="font-semibold text-white">{children}</strong>
                   ),
                   em: ({ children }) => (
-                    <em className="text-purple-300/60 not-italic">{children}</em>
+                    <em className="text-purple-200 not-italic">{children}</em>
                   ),
                   blockquote: ({ children }) => (
-                    <blockquote className="border-l-2 border-purple-700/30 pl-4 my-4 text-gray-400/80 italic text-[14px]">{children}</blockquote>
+                    <blockquote className="border-l-2 border-purple-700/30 pl-4 my-4 text-gray-300 italic text-[14px]">{children}</blockquote>
                   ),
                   ul: ({ children }) => (
-                    <ul className="list-disc list-inside space-y-1.5 my-4 text-gray-300/85 text-[14px]">{children}</ul>
+                    <ul className="list-disc list-inside space-y-1.5 my-4 text-gray-200 text-[14px]">{children}</ul>
                   ),
                   hr: () => <div className="divider my-6" />,
                 }}
@@ -117,40 +117,80 @@ export default function Reading({ text, isStreaming, error }: Props) {
             </div>
           )}
 
-          {/* 🐕 边牧内心OS */}
+          {/* 🐕 边牧内心OS - 全屏弹出 */}
           {collie && !isStreaming && (
-            <div className="mt-8 pt-5 border-t border-white/[0.03]">
-              <button
-                onClick={() => setCollieOpen(!collieOpen)}
-                className="flex items-center gap-2.5 text-[12px] text-gray-500 hover:text-gray-300 transition-colors group w-full text-left py-1"
-              >
-                <span className="text-base">🐕</span>
-                <span className="font-medium font-body">边牧的内心OS</span>
-                <span className="text-[10px] text-gray-700 group-hover:text-gray-500 transition-colors">
-                  {collieOpen ? '收起' : '（点击展开，后果自负）'}
-                </span>
-                <span className={`ml-auto text-gray-700 transition-transform duration-200 text-[10px] ${collieOpen ? 'rotate-180' : ''}`}>
-                  ▾
-                </span>
-              </button>
-
-              <div className={`overflow-hidden transition-all duration-400 ease-out ${collieOpen ? 'max-h-[600px] opacity-100 mt-4' : 'max-h-0 opacity-0'}`}>
-                <div className="p-5 rounded-2xl bg-[#050509] border border-dashed border-purple-900/20">
-                  <Markdown
-                    components={{
-                      p: ({ children }) => (
-                        <p className="text-[13px] leading-[1.9] text-gray-500/80 italic mb-2.5 last:mb-0 font-body">{children}</p>
-                      ),
-                      strong: ({ children }) => (
-                        <strong className="font-medium text-gray-400 not-italic">{children}</strong>
-                      ),
-                    }}
-                  >
-                    {collie}
-                  </Markdown>
-                </div>
+            <>
+              {/* 触发按钮 */}
+              <div className="mt-8 pt-5 border-t border-white/[0.03]">
+                <button
+                  onClick={() => setCollieOpen(true)}
+                  className="w-full flex items-center gap-3 p-4 rounded-2xl bg-[#0a0a12] border border-purple-900/20 hover:border-purple-700/40 transition-all group"
+                >
+                  <img src="/collie.jpg" className="w-10 h-10 rounded-full ring-1 ring-purple-800/30 shrink-0" alt="" />
+                  <div className="text-left flex-1">
+                    <p className="text-[13px] text-gray-200 font-medium font-body">边牧有话想对你说</p>
+                    <p className="text-[11px] text-gray-600 group-hover:text-gray-400 transition-colors mt-0.5">
+                      "解读结束了，但我忍不住了。点开看看？🐶"
+                    </p>
+                  </div>
+                  <span className="text-gray-700 group-hover:text-purple-400 transition-colors text-lg">→</span>
+                </button>
               </div>
-            </div>
+
+              {/* 全屏弹出层 */}
+              {collieOpen && (
+                <div
+                  className="fixed inset-0 z-50 flex items-center justify-center p-6"
+                  onClick={() => setCollieOpen(false)}
+                >
+                  {/* 背景遮罩 */}
+                  <div className="absolute inset-0 bg-black/85 backdrop-blur-sm" />
+
+                  {/* 内容卡片 */}
+                  <div
+                    className="relative w-full max-w-md animate-slide-up"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {/* 顶部边牧头像 */}
+                    <div className="flex justify-center mb-4">
+                      <div className="w-16 h-16 rounded-full overflow-hidden ring-2 ring-purple-800/40 ring-offset-2 ring-offset-black shadow-[0_0_40px_rgba(100,60,160,0.25)]">
+                        <img src="/collie.jpg" className="w-full h-full object-cover" alt="" />
+                      </div>
+                    </div>
+
+                    {/* 内容 */}
+                    <div className="p-6 rounded-3xl bg-[#0c0c18] border border-purple-900/25 shadow-2xl">
+                      <p className="text-center text-[10px] text-purple-400/60 tracking-[0.3em] uppercase mb-5">INNER MONOLOGUE</p>
+
+                      <Markdown
+                        components={{
+                          p: ({ children }) => (
+                            <p className="text-[14px] leading-[2] text-gray-200 mb-3 last:mb-0 font-body">{children}</p>
+                          ),
+                          strong: ({ children }) => (
+                            <strong className="font-medium text-white not-italic">{children}</strong>
+                          ),
+                          em: ({ children }) => (
+                            <em className="text-purple-200">{children}</em>
+                          ),
+                        }}
+                      >
+                        {collie}
+                      </Markdown>
+
+                      <div className="mt-6 pt-4 border-t border-white/[0.04] text-center">
+                        <button
+                          onClick={() => setCollieOpen(false)}
+                          className="text-[12px] text-gray-500 hover:text-gray-300 transition-colors font-body"
+                        >
+                          知道了，闭嘴吧你这条狗
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </>
           )}
 
           {collie && isStreaming && (

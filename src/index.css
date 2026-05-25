@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=LXGW+WenKai:wght@300;400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased;
+    font-family: 'LXGW WenKai', 'PingFang SC', sans-serif;
+    background-color: #07070f;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(90, 50, 140, 0.14) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 50% 110%, rgba(20, 40, 80, 0.10) 0%, transparent 50%),
+      radial-gradient(circle at 20% 50%, rgba(60, 30, 100, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 80% 50%, rgba(30, 50, 90, 0.04) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background-color: rgba(140, 90, 200, 0.25);
+  }
+}
+
+@layer components {
+  /* 玻璃拟态容器 */
+  .glass {
+    background: rgba(14, 14, 26, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .glass-subtle {
+    background: rgba(14, 14, 26, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+  }
+
+  /* 动态光斑 */
+  .ambient-glow {
+    position: fixed;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(100, 60, 160, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    animation: ambientPulse 8s ease-in-out infinite alternate;
+    z-index: 0;
+  }
+
+  @keyframes ambientPulse {
+    0% { opacity: 0.4; transform: translateX(-50%) scale(1); }
+    100% { opacity: 0.7; transform: translateX(-50%) scale(1.15); }
+  }
+
+  /* 打字光标 */
+  .typing-cursor::after {
+    content: '|';
+    animation: blink 1s step-end infinite;
+    @apply text-violet-400/40 ml-0.5 font-light;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .reading-content > :first-child {
+    margin-top: 0;
+  }
+
+  /* === 翻牌动画（2D scaleX，兼容所有浏览器） === */
+  /* 不再使用 3D transform / backface-visibility */
+
+  /* 牌背精致花纹 */
+  .card-back-design {
+    background:
+      linear-gradient(135deg, rgba(80, 40, 120, 0.12) 25%, transparent 25%),
+      linear-gradient(225deg, rgba(80, 40, 120, 0.12) 25%, transparent 25%),
+      linear-gradient(315deg, rgba(80, 40, 120, 0.12) 25%, transparent 25%),
+      linear-gradient(45deg, rgba(80, 40, 120, 0.12) 25%, transparent 25%),
+      radial-gradient(circle at center, rgba(40, 20, 70, 0.6) 0%, rgba(10, 10, 18, 0.95) 70%);
+    background-size: 24px 24px, 24px 24px, 24px 24px, 24px 24px, 100% 100%;
+    border: 1.5px solid rgba(120, 80, 180, 0.2);
+    box-shadow: inset 0 0 30px rgba(60, 30, 100, 0.15);
+  }
+
+  /* 翻开后卡片浮动阴影 */
+  .card-revealed {
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      0 0 1px rgba(120, 80, 180, 0.2);
+  }
+
+  /* 分隔线 */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(120, 80, 180, 0.2), transparent);
+  }
+}

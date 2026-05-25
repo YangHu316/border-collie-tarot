@@ -1,0 +1,13 @@
+node_modules
+dist
+.env
+server/.env
+server/node_modules
+miniprogram/dist
+miniprogram/node_modules
+*.log
+*.tar.gz
+.DS_Store
+
+download_cards.sh
+.claude/

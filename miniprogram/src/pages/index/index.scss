@@ -1,0 +1,211 @@
+.page {
+  padding: 40rpx 32rpx 80rpx;
+  min-height: 100vh;
+  background-color: #07070f;
+}
+
+// Header
+.header {
+  text-align: center;
+  padding: 40rpx 0 60rpx;
+
+  .avatar {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 50%;
+    border: 3rpx solid rgba(120, 80, 180, 0.3);
+    margin-bottom: 24rpx;
+  }
+
+  .title {
+    display: block;
+    font-size: 52rpx;
+    font-weight: 600;
+    color: #f5f5f5;
+    letter-spacing: 8rpx;
+  }
+
+  .subtitle {
+    display: block;
+    font-size: 22rpx;
+    color: #555;
+    margin-top: 16rpx;
+  }
+}
+
+// 牌阵选择
+.spread-selector {
+  display: flex;
+  justify-content: center;
+  gap: 12rpx;
+  margin-bottom: 40rpx;
+  flex-wrap: wrap;
+
+  .spread-btn {
+    padding: 14rpx 28rpx;
+    border-radius: 40rpx;
+    font-size: 22rpx;
+    color: #666;
+    transition: all 0.3s;
+
+    &.active {
+      background: rgba(14, 14, 26, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: #eee;
+    }
+  }
+}
+
+// 问题输入
+.question-input {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 28rpx 32rpx;
+  font-size: 26rpx;
+  color: #ddd;
+  margin-bottom: 32rpx;
+  box-sizing: border-box;
+}
+
+// 数字输入
+.number-section {
+  margin-bottom: 48rpx;
+
+  .hint {
+    display: block;
+    text-align: center;
+    font-size: 24rpx;
+    color: #555;
+    margin-bottom: 20rpx;
+  }
+
+  .number-row {
+    display: flex;
+    gap: 20rpx;
+  }
+
+  .number-input {
+    flex: 1;
+    height: 88rpx;
+    text-align: center;
+    font-size: 32rpx;
+    color: #eee;
+    font-family: monospace;
+    letter-spacing: 6rpx;
+    padding: 0 24rpx;
+  }
+
+  .submit-btn {
+    width: 160rpx;
+    height: 88rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26rpx;
+    color: #eee;
+
+    &.disabled {
+      opacity: 0.4;
+    }
+  }
+}
+
+// 卡牌
+.cards-row {
+  display: flex;
+  justify-content: center;
+  gap: 24rpx;
+  margin-bottom: 48rpx;
+  flex-wrap: wrap;
+}
+
+.card-item {
+  width: 200rpx;
+
+  .card-inner {
+    width: 200rpx;
+    height: 320rpx;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.7s ease;
+    border-radius: 16rpx;
+    overflow: hidden;
+  }
+
+  &.flipped .card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .card-back, .card-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16rpx;
+    overflow: hidden;
+  }
+
+  .card-back {
+    background: linear-gradient(135deg, #1a0f2e, #0a0a14);
+    border: 1px solid rgba(120, 80, 180, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .back-icon {
+      font-size: 48rpx;
+      opacity: 0.4;
+    }
+  }
+
+  .card-front {
+    transform: rotateY(180deg);
+  }
+
+  .card-img {
+    width: 100%;
+    height: 100%;
+
+    &.reversed {
+      transform: rotate(180deg);
+    }
+  }
+
+  .card-info {
+    text-align: center;
+    margin-top: 16rpx;
+
+    .position {
+      font-size: 20rpx;
+      color: #666;
+      display: block;
+    }
+
+    .card-name {
+      font-size: 28rpx;
+      font-weight: 600;
+      color: #f0f0f0;
+      display: block;
+      margin-top: 8rpx;
+    }
+
+    .orientation {
+      font-size: 20rpx;
+      color: #888;
+      display: block;
+      margin-top: 6rpx;
+    }
+  }
+}
+
+// 解读区
+.reading {
+  padding: 40rpx;
+  margin-top: 32rpx;
+
+  .reading-text {
+    font-size: 28rpx;
+    line-height: 2;
+    color: rgba(220, 220, 230, 0.85);
+  }
+}

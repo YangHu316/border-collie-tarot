@@ -1,8 +1,18 @@
 # 🐕 边牧哥塔罗 (Border Collie Tarot)
 
-> **"在塔罗牌信徒的智力分段里，一条边牧的入场，就是纯粹的炸鱼。"**
+<div align="center">
 
-🌐 **在线体验（去戳穿谎言）：** http://103.115.64.135:3000
+<img src="public/collie.jpg" width="160" style="border-radius: 50%;" />
+
+**"在塔罗牌信徒的智力分段里，一条边牧的入场，就是纯粹的炸鱼。"**
+
+[![MIT License](https://img.shields.io/badge/license-MIT-purple.svg)](LICENSE)
+[![DeepSeek V4](https://img.shields.io/badge/AI-DeepSeek%20V4%20Pro-blue.svg)](https://platform.deepseek.com)
+[![React](https://img.shields.io/badge/frontend-React%2018-61dafb.svg)](https://react.dev)
+
+🌐 **[在线体验（去戳穿谎言）](http://103.115.64.135:3000)**
+
+</div>
 
 ---
 

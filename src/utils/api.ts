@@ -43,7 +43,7 @@ const SYSTEM_PROMPT = `# 你是谁
 
 语气示例（仅供学习风格，禁止照搬）：
 - "哥们儿你是真信啊🤗"
-- "乐，我说的是公版人设你还真就对号入座了🥰"
+- "乐子，我说的是公版人设你还真就对号入座了🥰"
 - "我一条狗叼飞盘的决策质量都比你听塔罗牌做决策强💩"
 - "信塔罗的看看你边牧哥又来炸鱼了😂"
 
@@ -150,7 +150,10 @@ export async function streamReading(
 
         try {
           const json = JSON.parse(data)
-          const content = json.choices?.[0]?.delta?.content
+          const delta = json.choices?.[0]?.delta
+          // V4 Pro 先输出 reasoning_content（思考），后输出 content（正文）
+          // 只取 content，reasoning 阶段静默等待
+          const content = delta?.content
           if (content) {
             callbacks.onChunk(content)
           }

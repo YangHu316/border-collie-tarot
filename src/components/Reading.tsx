@@ -140,17 +140,18 @@ export default function Reading({ text, isStreaming, error }: Props) {
               {/* 全屏弹出层 */}
               {collieOpen && (
                 <div
-                  className="fixed inset-0 z-50 flex items-center justify-center p-6"
+                  className="fixed inset-0 z-50 overflow-y-auto"
                   onClick={() => setCollieOpen(false)}
                 >
                   {/* 背景遮罩 */}
-                  <div className="absolute inset-0 bg-black/85 backdrop-blur-sm" />
+                  <div className="fixed inset-0 bg-black/85 backdrop-blur-sm" />
 
-                  {/* 内容卡片 */}
-                  <div
-                    className="relative w-full max-w-md animate-slide-up"
-                    onClick={(e) => e.stopPropagation()}
-                  >
+                  {/* 内容区（可滚动，顶部留安全距离） */}
+                  <div className="relative min-h-full flex items-start justify-center py-16 px-5">
+                    <div
+                      className="relative w-full max-w-md animate-slide-up"
+                      onClick={(e) => e.stopPropagation()}
+                    >
                     {/* 顶部边牧头像 */}
                     <div className="flex justify-center mb-4">
                       <div className="w-16 h-16 rounded-full overflow-hidden ring-2 ring-purple-800/40 ring-offset-2 ring-offset-black shadow-[0_0_40px_rgba(100,60,160,0.25)]">
@@ -187,6 +188,7 @@ export default function Reading({ text, isStreaming, error }: Props) {
                         </button>
                       </div>
                     </div>
+                  </div>
                   </div>
                 </div>
               )}
